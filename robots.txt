@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ameth9ndiaye535-a11y.github.io/senegal-3d/sitemap.xml
