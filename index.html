@@ -2,50 +2,96 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#08090b">
-<title>Sénégal 3D — NDIAYE DIGITAL</title>
-<meta name="description" content="Explorez le Sénégal autrement avec une expérience immersive signée NDIAYE DIGITAL.">
+<meta name="theme-color" content="#090a0c">
+<title>DAKAR 3D — NDIAYE DIGITAL</title>
+<meta name="description" content="Explorez Dakar en 3D : quartiers, communes, lieux emblématiques et carte interactive.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <style>
-:root{--bg:#08090b;--panel:#111316;--gold:#d8b56a;--muted:#a4a6aa;--line:#292a2c}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#f5f2eb;font-family:'DM Sans',sans-serif}a{color:inherit;text-decoration:none}.nav{position:fixed;z-index:5;top:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:20px 6vw;background:linear-gradient(#08090bf2,transparent)}.brand{font-weight:700;letter-spacing:.18em;font-size:12px}.brand b{color:var(--gold)}.nav a:last-child{font-size:12px;color:var(--gold);letter-spacing:.12em}.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;padding:120px 8vw 70px;gap:3vw;overflow:hidden;background:radial-gradient(ellipse at 75% 45%,#40351e55,transparent 45%),linear-gradient(130deg,#08090b,#101114)}.eyebrow{color:var(--gold);letter-spacing:.24em;font-size:10px;font-weight:700;text-transform:uppercase}.hero h1{font:600 clamp(48px,7vw,94px)/.98 'Playfair Display',serif;margin:22px 0}.hero h1 span{color:var(--gold)}.hero p{max-width:490px;color:#b8b8b6;line-height:1.8;font-size:15px}.cta{display:inline-flex;margin-top:22px;padding:15px 23px;border:1px solid var(--gold);color:var(--gold);font-size:11px;letter-spacing:.13em;text-transform:uppercase;transition:.25s}.cta:hover{background:var(--gold);color:#111}.scene{height:min(68vw,620px);min-height:390px;position:relative;cursor:grab}.scene:active{cursor:grabbing}#map3d{width:100%;height:100%;display:block}.hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);color:#9a927f;font-size:10px;letter-spacing:.12em;white-space:nowrap}.section{padding:110px 8vw}.section-head{max-width:680px;margin-bottom:45px}.section h2{font:600 clamp(34px,5vw,58px)/1.08 'Playfair Display',serif;margin:15px 0}.section p{color:var(--muted);line-height:1.8}.regions{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.region{background:linear-gradient(145deg,#17191c,#0e0f11);border:1px solid var(--line);padding:22px;text-align:left;color:#eee;cursor:pointer;transition:.25s;min-height:112px}.region:hover,.region.active{border-color:var(--gold);transform:translateY(-3px);background:#201c14}.region small{display:block;color:var(--gold);font-size:9px;letter-spacing:.18em;margin-bottom:13px}.region strong{font:500 19px 'Playfair Display',serif}.detail{margin-top:20px;padding:28px;border-left:2px solid var(--gold);background:#111316;min-height:100px}.detail h3{font:500 25px 'Playfair Display';margin:0 0 8px}.detail p{margin:0;font-size:13px}.story{background:linear-gradient(110deg,#111316,#0a0b0d);display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center}.stat{font:600 clamp(55px,8vw,100px) 'Playfair Display';color:var(--gold)}.statlabel{color:#aaa;letter-spacing:.18em;text-transform:uppercase;font-size:10px}.footer{padding:35px 8vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:#8c8c8c;font-size:11px;letter-spacing:.1em}.footer b{color:var(--gold)}@media(max-width:800px){.nav{padding:18px 6vw}.hero{grid-template-columns:1fr;padding:115px 7vw 40px;gap:0}.hero h1{font-size:60px}.scene{height:380px;min-height:300px}.regions{grid-template-columns:repeat(2,1fr)}.section{padding:75px 7vw}.story{grid-template-columns:1fr;gap:25px}.footer{gap:15px;flex-direction:column}}
+:root{--bg:#090a0c;--panel:#121417;--gold:#d7b46a;--cream:#f5f1e8;--muted:#a4a5a8;--line:#2b2c2e}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;background:var(--bg);color:var(--cream);font-family:'DM Sans',sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}
+.nav{position:fixed;z-index:20;top:0;width:100%;height:76px;padding:0 6vw;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(#090a0cf5,#090a0cbb);backdrop-filter:blur(14px);border-bottom:1px solid #ffffff0c}.brand{font-size:12px;letter-spacing:.2em;font-weight:700}.brand span{color:var(--gold)}.navlinks{display:flex;gap:28px;align-items:center;font-size:10px;letter-spacing:.12em;color:#c7c2b8}.navlinks a:hover{color:var(--gold)}.nav-cta{border:1px solid #a9874a;padding:11px 15px;color:var(--gold)!important}
+.hero{min-height:100vh;padding:125px 6vw 55px;display:grid;grid-template-columns:.82fr 1.18fr;gap:3vw;align-items:center;background:radial-gradient(ellipse at 70% 45%,#6e54221e,transparent 48%),linear-gradient(130deg,#090a0c,#101216)}.kicker{font-size:10px;color:var(--gold);letter-spacing:.25em;text-transform:uppercase;font-weight:700}.hero h1{font:600 clamp(58px,8vw,112px)/.92 'Playfair Display',serif;letter-spacing:-.04em;margin:22px 0}.hero h1 em{font-style:normal;color:var(--gold)}.hero-copy{max-width:430px;color:#b7b5af;font-size:14px;line-height:1.9}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:15px 19px;border:1px solid var(--gold);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);background:transparent;cursor:pointer;transition:.2s}.btn.primary{background:var(--gold);color:#14120e}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px #d7b46a20}.hero-note{margin-top:30px;color:#777a7c;font-size:10px;letter-spacing:.1em}
+.map-shell{position:relative;height:min(67vw,690px);min-height:480px;border:1px solid #77613a66;background:#101316;box-shadow:0 25px 90px #0009;overflow:hidden}.map-shell:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border:1px solid #ffffff0a}.map-label{position:absolute;z-index:4;top:18px;left:18px;padding:11px 14px;background:#090a0cdd;border:1px solid #9d804c66;color:var(--gold);font-size:9px;letter-spacing:.16em}.map-help{position:absolute;z-index:4;bottom:18px;left:18px;padding:10px 13px;background:#090a0cdd;color:#d2c8b4;font-size:9px;letter-spacing:.1em}.map-legend{position:absolute;z-index:4;right:16px;top:16px;background:#090a0cdd;padding:12px 14px;border:1px solid #ffffff20;font-size:9px;color:#c9c2b5;line-height:2}.map-legend i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:7px}.map-legend i.blue{background:#7db8c5}#cityMap{position:absolute;inset:0;width:100%;height:100%}.maplibregl-ctrl-group{background:#111!important;border:1px solid #a9874a!important;border-radius:0!important}.maplibregl-ctrl button span{filter:invert(1)}.maplibregl-ctrl-attrib{background:#090a0cbb!important;color:#aaa!important;font-size:9px!important}.maplibregl-ctrl-attrib a{color:#d7b46a!important}
+.section{padding:105px 8vw}.section-head{max-width:700px;margin-bottom:42px}.section h2{font:600 clamp(38px,5vw,64px)/1.03 'Playfair Display',serif;margin:16px 0}.section-intro{max-width:660px;color:var(--muted);line-height:1.85;font-size:14px}.communes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.commune{padding:18px 17px;min-height:85px;text-align:left;color:#eee;background:linear-gradient(145deg,#171a1e,#101215);border:1px solid var(--line);cursor:pointer;transition:.2s}.commune:hover,.commune.active{border-color:var(--gold);background:#211d15;transform:translateY(-2px)}.commune small{display:block;color:var(--gold);font-size:8px;letter-spacing:.17em;margin-bottom:10px}.commune strong{font:500 16px 'Playfair Display',serif}.commune-detail{margin-top:16px;background:#121518;border-left:2px solid var(--gold);padding:25px 28px;display:flex;justify-content:space-between;gap:25px;align-items:center;min-height:125px}.commune-detail h3{font:500 27px 'Playfair Display';margin:0 0 8px}.commune-detail p{margin:0;color:#a9aaab;font-size:13px;line-height:1.7}.detail-link{white-space:nowrap;color:var(--gold);font-size:10px;letter-spacing:.12em}
+.landmarks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.place{padding:25px;background:linear-gradient(140deg,#171a1d,#0e1012);border:1px solid var(--line);min-height:160px;cursor:pointer;transition:.2s}.place:hover{border-color:#9d804c;transform:translateY(-3px)}.place small{color:var(--gold);letter-spacing:.18em;font-size:8px}.place h3{font:500 23px 'Playfair Display';margin:15px 0 8px}.place p{color:#a4a5a8;font-size:12px;line-height:1.7;margin:0}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:center;background:linear-gradient(110deg,#121518,#0a0b0d)}.story p{color:var(--muted);line-height:1.9;font-size:14px}.metric{font:600 clamp(60px,9vw,110px) 'Playfair Display';color:var(--gold)}.metric-caption{color:#aaa;font-size:10px;letter-spacing:.18em;text-transform:uppercase}.note{margin-top:20px;padding:16px 18px;border:1px solid #665431;color:#aaa;font-size:11px;line-height:1.7}.footer{padding:32px 8vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;color:#888;font-size:10px;letter-spacing:.12em}.footer b{color:var(--gold)}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:120px}.hero h1{font-size:70px}.map-shell{height:570px}.communes{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.nav{height:64px;padding:0 5vw}.navlinks a:not(.nav-cta){display:none}.hero{padding:100px 5vw 35px;gap:25px}.hero h1{font-size:59px}.hero-copy{font-size:13px}.map-shell{height:470px;min-height:0}.map-legend{top:auto;bottom:54px;right:10px}.section{padding:75px 5vw}.communes{grid-template-columns:repeat(2,1fr);gap:8px}.commune{padding:15px 12px;min-height:78px}.commune strong{font-size:14px}.commune-detail{align-items:flex-start;flex-direction:column;padding:22px}.landmarks{grid-template-columns:1fr}.story{grid-template-columns:1fr;gap:20px}.footer{padding:25px 5vw;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 </style>
 </head>
 <body>
-<nav class="nav"><a class="brand" href="#">NDIAYE <b>DIGITAL</b></a><a href="#regions">EXPLORER LES RÉGIONS ↗</a></nav>
+<nav class="nav"><a class="brand" href="#">NDIAYE <span>DIGITAL</span></a><div class="navlinks"><a href="#carte">CARTE 3D</a><a href="#communes">COMMUNES</a><a href="#lieux">LIEUX EMBLÉMATIQUES</a><a class="nav-cta" href="#carte">EXPLORER DAKAR ↗</a></div></nav>
 <main>
 <section class="hero">
-<div><div class="eyebrow">Une expérience immersive</div><h1>Le Sénégal,<br><span>en relief.</span></h1><p>Du nord au sud, de l’Atlantique aux terres de l’Est : explorez les 14 régions du Sénégal dans une expérience interactive imaginée par NDIAYE DIGITAL.</p><a class="cta" href="#regions">Commencer l’exploration&nbsp; ↘</a></div>
-<div class="scene"><canvas id="map3d" aria-label="Carte stylisée en trois dimensions du Sénégal"></canvas><div class="hint">FAITES GLISSER POUR FAIRE TOURNER · SCROLLEZ POUR EXPLORER</div></div>
+<div><div class="kicker">Une expérience urbaine immersive</div><h1>DAKAR<br><em>en 3D.</em></h1><p class="hero-copy">Explorez la capitale du Sénégal sous un nouvel angle. Parcourez la presqu’île du Cap-Vert, découvrez ses communes et repérez ses lieux emblématiques sur une carte interactive en relief.</p><div class="actions"><a class="btn primary" href="#carte">Explorer la carte ↗</a><a class="btn" href="#communes">Les 19 communes</a></div><div class="hero-note">SÉNÉGAL · RÉGION DE DAKAR · NDIAYE DIGITAL</div></div>
+<div class="map-shell" id="carte"><div id="cityMap" aria-label="Carte interactive 3D de Dakar"></div><div class="map-label">DAKAR · VUE IMMERSIVE</div><div class="map-legend"><div><i></i> Lieux à découvrir</div><div><i class="blue"></i> Océan Atlantique</div></div><div class="map-help">GLISSER POUR BOUGER · MOLETTE POUR ZOOMER · CLIQUER SUR UN REPÈRE</div></div>
 </section>
-<section class="section" id="regions"><div class="section-head"><div class="eyebrow">Le territoire</div><h2>14 régions.<br>Une seule destination.</h2><p>Sélectionnez une région pour ouvrir sa fiche. Cette première version présente une carte 3D stylisée et une navigation régionale ; les contours administratifs détaillés pourront être intégrés dans une prochaine étape.</p></div>
-<div class="regions" id="regionGrid"></div><div class="detail" id="regionDetail"><h3>Choisissez une région</h3><p>Sa fiche apparaîtra ici.</p></div></section>
-<section class="section story"><div><div class="eyebrow">NDIAYE DIGITAL · 3D EXPERIENCE</div><h2>Un pays à découvrir, autrement.</h2><p>Une vitrine numérique conçue pour rendre le territoire plus accessible, plus vivant et plus simple à explorer. L’expérience est pensée pour ordinateur et mobile.</p></div><div><div class="stat">14</div><div class="statlabel">Régions à explorer</div></div></section>
+<section class="section" id="communes"><div class="section-head"><div class="kicker">La Ville de Dakar</div><h2>19 communes,<br>19 identités.</h2><p class="section-intro">Choisissez une commune pour la localiser sur la carte et afficher une courte présentation. La sélection porte sur les 19 communes de la Ville de Dakar, et non sur l’ensemble des 46 communes de la région de Dakar.</p></div><div class="communes" id="communeGrid"></div><div class="commune-detail" id="communeDetail"><div><h3>Explorez les communes</h3><p>Sélectionnez une commune pour la mettre en avant sur la carte.</p></div></div></section>
+<section class="section" id="lieux"><div class="section-head"><div class="kicker">Repères & patrimoine</div><h2>Dakar, ses lieux<br>incontournables.</h2><p class="section-intro">Quelques repères pour commencer votre découverte. Touchez une carte pour centrer la vue sur le lieu.</p></div><div class="landmarks" id="landmarkGrid"></div></section>
+<section class="section story"><div><div class="kicker">NDIAYE DIGITAL · DIGITAL CITY</div><h2>La ville se découvre en mouvement.</h2><p>Cette première version met Dakar au premier plan avec une carte cartographique inclinable, les bâtiments 3D disponibles dans les données cartographiques, des points d’intérêt et un répertoire des communes.</p><div class="note">Les limites administratives fines et les données détaillées de chaque commune nécessitent des jeux de données géographiques officiels. Les points affichés sont des repères indicatifs, pas des frontières cadastrales.</div></div><div><div class="metric">19</div><div class="metric-caption">Communes de la Ville de Dakar</div></div></section>
 </main>
 <footer class="footer"><span>© 2026 <b>NDIAYE DIGITAL</b></span><span>CONÇU AU SÉNÉGAL · POUR LE MONDE</span></footer>
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-const canvas=document.querySelector('#map3d'),scene=new THREE.Scene();scene.background=null;
-const camera=new THREE.PerspectiveCamera(35,1,.1,100);camera.position.set(0,0,8);
-const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-scene.add(new THREE.AmbientLight(0xffffff,1.6));const light=new THREE.DirectionalLight(0xffd88a,3);light.position.set(-3,5,6);scene.add(light);
-const group=new THREE.Group();scene.add(group);
-const pts=[[-1.35,1.65],[-.15,1.8],[.95,1.55],[1.25,.9],[1.02,.1],[.78,-.75],[.15,-1.5],[-.55,-1.65],[-1.05,-1.15],[-1.5,-.45],[-1.65,.45]];
-const shape=new THREE.Shape();shape.moveTo(...pts[0]);for(let i=1;i<pts.length;i++)shape.lineTo(...pts[i]);shape.closePath();
-const geo=new THREE.ExtrudeGeometry(shape,{depth:.28,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:.07,bevelThickness:.07});
-const mesh=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0xb58a3c,metalness:.68,roughness:.28}));mesh.position.z=-.15;group.add(mesh);
-const edges=new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial({color:0xffe0a0,transparent:true,opacity:.55}));group.add(edges);
-const ring=new THREE.Mesh(new THREE.TorusGeometry(2.15,.008,8,100),new THREE.MeshBasicMaterial({color:0x9c783b,transparent:true,opacity:.55}));ring.rotation.x=.2;group.add(ring);
-for(let i=0;i<24;i++){const a=i/24*Math.PI*2;const dot=new THREE.Mesh(new THREE.SphereGeometry(.025,12,12),new THREE.MeshBasicMaterial({color:0xf5d28c}));dot.position.set(Math.cos(a)*2.15,Math.sin(a)*2.15,0);group.add(dot)}
-let down=false,px=0,py=0;canvas.addEventListener('pointerdown',e=>{down=true;px=e.clientX;py=e.clientY});window.addEventListener('pointerup',()=>down=false);window.addEventListener('pointermove',e=>{if(!down)return;group.rotation.y+=(e.clientX-px)*.008;group.rotation.x+=(e.clientY-py)*.006;px=e.clientX;py=e.clientY});
-function resize(){const r=canvas.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(canvas);resize();
-function animate(){requestAnimationFrame(animate);if(!down)group.rotation.y+=.002;renderer.render(scene,camera)}animate();
-</script>
 <script>
-const regions=['Dakar','Diourbel','Fatick','Kaffrine','Kaolack','Kédougou','Kolda','Louga','Matam','Saint-Louis','Sédhiou','Tambacounda','Thiès','Ziguinchor'];
-const descriptions={Dakar:'La capitale et principal centre économique du Sénégal, ouverte sur l’océan Atlantique.',Thiès:'Une région carrefour entre Dakar, la Petite-Côte et le centre du pays.',Saint-Louis:'Un territoire du nord marqué par le fleuve Sénégal et un riche patrimoine historique.',Ziguinchor:'Au cœur de la Casamance, entre bolongs, nature et culture.',Tambacounda:'Une vaste région de l’est, porte vers le Sénégal oriental.',Kédougou:'Des paysages de collines et le parc national du Niokolo-Koba à proximité.',Matam:'Une région du nord-est bordée par le fleuve Sénégal.',Kaolack:'Un important carrefour commercial et agricole du centre-ouest.',Diourbel:'Un territoire central, connu notamment pour la ville de Touba.',Fatick:'Entre îles du Saloum, mangroves et traditions sérères.',Kaffrine:'Une région du centre connue pour ses activités agricoles.',Kolda:'Une région du sud, au cœur de la Haute-Casamance.',Louga:'Une région du nord-ouest entre zones pastorales et littoral.',Sédhiou:'Une région de Casamance traversée par le fleuve et ses affluents.'};
-const grid=document.querySelector('#regionGrid'),detail=document.querySelector('#regionDetail');
-regions.forEach((name,i)=>{const b=document.createElement('button');b.className='region';b.innerHTML='<small>RÉGION · '+String(i+1).padStart(2,'0')+'</small><strong>'+name+'</strong>';b.addEventListener('click',()=>{document.querySelectorAll('.region').forEach(x=>x.classList.remove('active'));b.classList.add('active');detail.innerHTML='<h3>'+name+'</h3><p>'+(descriptions[name]||'Découvrez les paysages, les villes et les richesses de la région de '+name+'.')+'</p>'});grid.appendChild(b)});
+const places=[
+{name:"Plateau",type:"Centre historique",coords:[-17.4441,14.6697],text:"Le cœur administratif et historique de Dakar, entre bâtiments institutionnels, commerces et front de mer."},
+{name:"Médina",type:"Quartier historique",coords:[-17.4465,14.6815],text:"Un quartier populaire au patrimoine urbain et culturel fort."},
+{name:"Gorée",type:"Patrimoine",coords:[-17.3997,14.6672],text:"L’île de Gorée, lieu de mémoire majeur au large de Dakar."},
+{name:"Monument de la Renaissance africaine",type:"Monument",coords:[-17.4924,14.7225],text:"Un monument emblématique situé sur les hauteurs des Mamelles."},
+{name:"Phare des Mamelles",type:"Point de vue",coords:[-17.4992,14.7268],text:"Un repère côtier offrant une vue remarquable sur la presqu’île."},
+{name:"Ngor & Almadies",type:"Littoral",coords:[-17.5115,14.7468],text:"La pointe occidentale de la presqu’île, connue pour ses plages et son bord de mer."},
+{name:"Yoff",type:"Commune",coords:[-17.4758,14.7642],text:"Un secteur du nord de la presqu’île avec un fort ancrage lébou."},
+{name:"Marché Sandaga",type:"Commerce",coords:[-17.4387,14.6717],text:"Un secteur commercial historique du centre-ville."},
+{name:"Place du Souvenir africain",type:"Culture",coords:[-17.4933,14.6968],text:"Un espace culturel et mémoriel tourné vers l’Atlantique."}
+];
+const communes=[
+["Dakar-Plateau",-17.4441,14.6697,"Centre administratif, historique et commercial de la capitale."],
+["Médina",-17.4465,14.6815,"Quartier historique au tissu urbain dense et à la vie culturelle animée."],
+["Gueule Tapée-Fass-Colobane",-17.455,14.684,"Ensemble de quartiers centraux, vivants et commerçants."],
+["Fann-Point E-Amitié",-17.478,14.692,"Secteur résidentiel, universitaire et diplomatique."],
+["Grand Dakar",-17.458,14.704,"Commune centrale au cœur des déplacements urbains."],
+["Biscuiterie",-17.451,14.713,"Commune populaire et commerçante de l’intérieur de la presqu’île."],
+["HLM",-17.451,14.697,"Quartier connu pour ses marchés, ses ateliers et son habitat."],
+["Hann Bel-Air",-17.435,14.728,"Commune littorale à l’est, entre zone portuaire, baie et quartiers résidentiels."],
+["Sicap-Liberté",-17.467,14.72,"Secteur résidentiel composé de plusieurs quartiers des Sicap."],
+["Dieuppeul-Derklé",-17.466,14.704,"Commune urbaine située au centre de l’agglomération dakaroise."],
+["Mermoz-Sacré-Cœur",-17.493,14.713,"Quartiers résidentiels et axes de vie de l’ouest dakarois."],
+["Ouakam",-17.497,14.724,"Commune des Mamelles, entre patrimoine lébou et littoral."],
+["Ngor",-17.512,14.747,"Village lébou, île de Ngor et plages de la pointe ouest."],
+["Yoff",-17.476,14.764,"Commune côtière au nord, avec une forte identité lébou."],
+["Grand Yoff",-17.444,14.746,"Grand secteur résidentiel et commerçant du nord de la ville."],
+["Patte d'Oie",-17.445,14.733,"Commune située près des grands axes de circulation."],
+["Parcelles Assainies",-17.447,14.756,"Grand ensemble urbain organisé en unités de voisinage."],
+["Cambérène",-17.448,14.78,"Commune côtière connue pour son patrimoine religieux et son histoire lébou."],
+["Gorée",-17.3997,14.6672,"Île historique classée au patrimoine mondial, au large de Dakar."]
+];
+let map;
+function initMap(){
+ if(!window.maplibregl){document.querySelector('#cityMap').innerHTML='<div style="padding:25px;color:#d7b46a">La carte interactive nécessite une connexion internet et le chargement de MapLibre.</div>';return}
+ map=new maplibregl.Map({container:'cityMap',style:'https://tiles.openfreemap.org/styles/liberty',center:[-17.455,14.705],zoom:11.5,pitch:58,bearing:-22,antialias:true,attributionControl:true});
+ map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'bottom-right');
+ map.addControl(new maplibregl.ScaleControl({maxWidth:100,unit:'metric'}),'bottom-left');
+ map.on('load',()=>{
+  const layers=map.getStyle().layers||[];let labelLayer;
+  for(const l of layers){if(l.type==='symbol'&&l.layout&&l.layout['text-field']){labelLayer=l.id;break}}
+  const buildingSource=Object.keys(map.getStyle().sources).find(k=>map.getStyle().sources[k].type==='vector');
+  if(buildingSource){
+   try{map.addLayer({id:'dakar-3d-buildings',source:buildingSource,'source-layer':'building',type:'fill-extrusion',minzoom:13,paint:{'fill-extrusion-color':['interpolate',['linear'],['coalesce',['get','render_height'],0],0,'#71634c',30,'#b28d50',90,'#e1c17b'],'fill-extrusion-height':['coalesce',['get','render_height'],3],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.82}},labelLayer)}catch(e){console.info('Couche de bâtiments 3D non disponible dans ce style',e)}
+  }
+  places.forEach(p=>{const el=document.createElement('button');el.type='button';el.setAttribute('aria-label',p.name);el.style.cssText='width:13px;height:13px;border-radius:50%;background:#d7b46a;border:2px solid #fff;box-shadow:0 0 0 5px #d7b46a33;cursor:pointer';const popup=new maplibregl.Popup({offset:15,closeButton:false}).setHTML('<div style="font:600 13px DM Sans;color:#1b1b1b">'+p.name+'</div><div style="font:11px DM Sans;color:#8a6b34;margin-top:4px">'+p.type+'</div>');new maplibregl.Marker({element:el}).setLngLat(p.coords).setPopup(popup).addTo(map)});
+  setTimeout(()=>map.resize(),200);
+ });
+}
+function flyTo(coords,zoom=14){if(map)map.flyTo({center:coords,zoom,pitch:62,bearing:-18,duration:1500})}
+const grid=document.querySelector('#communeGrid'),detail=document.querySelector('#communeDetail');
+communes.forEach((c,i)=>{const b=document.createElement('button');b.className='commune';b.innerHTML='<small>COMMUNE · '+String(i+1).padStart(2,'0')+'</small><strong>'+c[0]+'</strong>';b.addEventListener('click',()=>{document.querySelectorAll('.commune').forEach(x=>x.classList.remove('active'));b.classList.add('active');flyTo([c[1],c[2]],14);detail.innerHTML='<div><h3>'+c[0]+'</h3><p>'+c[3]+'</p></div><a class="detail-link" href="#carte">VOIR SUR LA CARTE ↗</a>'});grid.appendChild(b)});
+const landmarkGrid=document.querySelector('#landmarkGrid');
+places.forEach(p=>{const b=document.createElement('button');b.className='place';b.innerHTML='<small>'+p.type.toUpperCase()+'</small><h3>'+p.name+'</h3><p>'+p.text+'</p>';b.addEventListener('click',()=>{flyTo(p.coords,15);document.querySelector('#carte').scrollIntoView({behavior:'smooth'})});landmarkGrid.appendChild(b)});
+initMap();
+window.addEventListener('resize',()=>map&&map.resize());
 </script>
-</body></html>
+</body>
+</html>
