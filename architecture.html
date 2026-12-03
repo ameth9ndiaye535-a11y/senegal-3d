@@ -101,4 +101,14 @@ let raf;function render(){raf=requestAnimationFrame(render);animateCamera(scroll
 function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight)}addEventListener('resize',resize);
 document.getElementById('loading').style.opacity='0';setTimeout(()=>document.getElementById('loading').remove(),700);
 </script>
+<script>
+/* Filet de sécurité : ne laisse pas l'écran de chargement bloqué si WebGL ou le CDN 3D échoue. */
+setTimeout(()=>{
+ const loader=document.getElementById('loading');
+ if(loader){
+  loader.style.opacity='1';
+  loader.innerHTML='<div class="loading-inner"><strong>VISITE 3D INDISPONIBLE</strong><span>VÉRIFIEZ LA CONNEXION INTERNET OU LE NAVIGATEUR</span><p style="max-width:320px;margin:18px auto;color:#b8b5ad;font:12px/1.7 DM Sans">La visite 3D nécessite WebGL et le chargement de Three.js. Vous pouvez revenir à la carte de Dakar.</p><a class="btn" href="index.html">RETOUR À DAKAR 3D</a></div>';
+ }
+},12000);
+</script>
 </body></html>
