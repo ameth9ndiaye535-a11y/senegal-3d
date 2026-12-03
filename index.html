@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090b">
+<title>Sénégal 3D — NDIAYE DIGITAL</title>
+<meta name="description" content="Explorez le Sénégal autrement avec une expérience immersive signée NDIAYE DIGITAL.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08090b;--panel:#111316;--gold:#d8b56a;--muted:#a4a6aa;--line:#292a2c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#f5f2eb;font-family:'DM Sans',sans-serif}a{color:inherit;text-decoration:none}.nav{position:fixed;z-index:5;top:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:20px 6vw;background:linear-gradient(#08090bf2,transparent)}.brand{font-weight:700;letter-spacing:.18em;font-size:12px}.brand b{color:var(--gold)}.nav a:last-child{font-size:12px;color:var(--gold);letter-spacing:.12em}.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;padding:120px 8vw 70px;gap:3vw;overflow:hidden;background:radial-gradient(ellipse at 75% 45%,#40351e55,transparent 45%),linear-gradient(130deg,#08090b,#101114)}.eyebrow{color:var(--gold);letter-spacing:.24em;font-size:10px;font-weight:700;text-transform:uppercase}.hero h1{font:600 clamp(48px,7vw,94px)/.98 'Playfair Display',serif;margin:22px 0}.hero h1 span{color:var(--gold)}.hero p{max-width:490px;color:#b8b8b6;line-height:1.8;font-size:15px}.cta{display:inline-flex;margin-top:22px;padding:15px 23px;border:1px solid var(--gold);color:var(--gold);font-size:11px;letter-spacing:.13em;text-transform:uppercase;transition:.25s}.cta:hover{background:var(--gold);color:#111}.scene{height:min(68vw,620px);min-height:390px;position:relative;cursor:grab}.scene:active{cursor:grabbing}#map3d{width:100%;height:100%;display:block}.hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);color:#9a927f;font-size:10px;letter-spacing:.12em;white-space:nowrap}.section{padding:110px 8vw}.section-head{max-width:680px;margin-bottom:45px}.section h2{font:600 clamp(34px,5vw,58px)/1.08 'Playfair Display',serif;margin:15px 0}.section p{color:var(--muted);line-height:1.8}.regions{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.region{background:linear-gradient(145deg,#17191c,#0e0f11);border:1px solid var(--line);padding:22px;text-align:left;color:#eee;cursor:pointer;transition:.25s;min-height:112px}.region:hover,.region.active{border-color:var(--gold);transform:translateY(-3px);background:#201c14}.region small{display:block;color:var(--gold);font-size:9px;letter-spacing:.18em;margin-bottom:13px}.region strong{font:500 19px 'Playfair Display',serif}.detail{margin-top:20px;padding:28px;border-left:2px solid var(--gold);background:#111316;min-height:100px}.detail h3{font:500 25px 'Playfair Display';margin:0 0 8px}.detail p{margin:0;font-size:13px}.story{background:linear-gradient(110deg,#111316,#0a0b0d);display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center}.stat{font:600 clamp(55px,8vw,100px) 'Playfair Display';color:var(--gold)}.statlabel{color:#aaa;letter-spacing:.18em;text-transform:uppercase;font-size:10px}.footer{padding:35px 8vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:#8c8c8c;font-size:11px;letter-spacing:.1em}.footer b{color:var(--gold)}@media(max-width:800px){.nav{padding:18px 6vw}.hero{grid-template-columns:1fr;padding:115px 7vw 40px;gap:0}.hero h1{font-size:60px}.scene{height:380px;min-height:300px}.regions{grid-template-columns:repeat(2,1fr)}.section{padding:75px 7vw}.story{grid-template-columns:1fr;gap:25px}.footer{gap:15px;flex-direction:column}}
+</style>
+</head>
+<body>
+<nav class="nav"><a class="brand" href="#">NDIAYE <b>DIGITAL</b></a><a href="#regions">EXPLORER LES RÉGIONS ↗</a></nav>
+<main>
+<section class="hero">
+<div><div class="eyebrow">Une expérience immersive</div><h1>Le Sénégal,<br><span>en relief.</span></h1><p>Du nord au sud, de l’Atlantique aux terres de l’Est : explorez les 14 régions du Sénégal dans une expérience interactive imaginée par NDIAYE DIGITAL.</p><a class="cta" href="#regions">Commencer l’exploration&nbsp; ↘</a></div>
+<div class="scene"><canvas id="map3d" aria-label="Carte stylisée en trois dimensions du Sénégal"></canvas><div class="hint">FAITES GLISSER POUR FAIRE TOURNER · SCROLLEZ POUR EXPLORER</div></div>
+</section>
+<section class="section" id="regions"><div class="section-head"><div class="eyebrow">Le territoire</div><h2>14 régions.<br>Une seule destination.</h2><p>Sélectionnez une région pour ouvrir sa fiche. Cette première version présente une carte 3D stylisée et une navigation régionale ; les contours administratifs détaillés pourront être intégrés dans une prochaine étape.</p></div>
+<div class="regions" id="regionGrid"></div><div class="detail" id="regionDetail"><h3>Choisissez une région</h3><p>Sa fiche apparaîtra ici.</p></div></section>
+<section class="section story"><div><div class="eyebrow">NDIAYE DIGITAL · 3D EXPERIENCE</div><h2>Un pays à découvrir, autrement.</h2><p>Une vitrine numérique conçue pour rendre le territoire plus accessible, plus vivant et plus simple à explorer. L’expérience est pensée pour ordinateur et mobile.</p></div><div><div class="stat">14</div><div class="statlabel">Régions à explorer</div></div></section>
+</main>
+<footer class="footer"><span>© 2026 <b>NDIAYE DIGITAL</b></span><span>CONÇU AU SÉNÉGAL · POUR LE MONDE</span></footer>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const canvas=document.querySelector('#map3d'),scene=new THREE.Scene();scene.background=null;
+const camera=new THREE.PerspectiveCamera(35,1,.1,100);camera.position.set(0,0,8);
+const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+scene.add(new THREE.AmbientLight(0xffffff,1.6));const light=new THREE.DirectionalLight(0xffd88a,3);light.position.set(-3,5,6);scene.add(light);
+const group=new THREE.Group();scene.add(group);
+const pts=[[-1.35,1.65],[-.15,1.8],[.95,1.55],[1.25,.9],[1.02,.1],[.78,-.75],[.15,-1.5],[-.55,-1.65],[-1.05,-1.15],[-1.5,-.45],[-1.65,.45]];
+const shape=new THREE.Shape();shape.moveTo(...pts[0]);for(let i=1;i<pts.length;i++)shape.lineTo(...pts[i]);shape.closePath();
+const geo=new THREE.ExtrudeGeometry(shape,{depth:.28,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:.07,bevelThickness:.07});
+const mesh=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0xb58a3c,metalness:.68,roughness:.28}));mesh.position.z=-.15;group.add(mesh);
+const edges=new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial({color:0xffe0a0,transparent:true,opacity:.55}));group.add(edges);
+const ring=new THREE.Mesh(new THREE.TorusGeometry(2.15,.008,8,100),new THREE.MeshBasicMaterial({color:0x9c783b,transparent:true,opacity:.55}));ring.rotation.x=.2;group.add(ring);
+for(let i=0;i<24;i++){const a=i/24*Math.PI*2;const dot=new THREE.Mesh(new THREE.SphereGeometry(.025,12,12),new THREE.MeshBasicMaterial({color:0xf5d28c}));dot.position.set(Math.cos(a)*2.15,Math.sin(a)*2.15,0);group.add(dot)}
+let down=false,px=0,py=0;canvas.addEventListener('pointerdown',e=>{down=true;px=e.clientX;py=e.clientY});window.addEventListener('pointerup',()=>down=false);window.addEventListener('pointermove',e=>{if(!down)return;group.rotation.y+=(e.clientX-px)*.008;group.rotation.x+=(e.clientY-py)*.006;px=e.clientX;py=e.clientY});
+function resize(){const r=canvas.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(canvas);resize();
+function animate(){requestAnimationFrame(animate);if(!down)group.rotation.y+=.002;renderer.render(scene,camera)}animate();
+</script>
+<script>
+const regions=['Dakar','Diourbel','Fatick','Kaffrine','Kaolack','Kédougou','Kolda','Louga','Matam','Saint-Louis','Sédhiou','Tambacounda','Thiès','Ziguinchor'];
+const descriptions={Dakar:'La capitale et principal centre économique du Sénégal, ouverte sur l’océan Atlantique.',Thiès:'Une région carrefour entre Dakar, la Petite-Côte et le centre du pays.',Saint-Louis:'Un territoire du nord marqué par le fleuve Sénégal et un riche patrimoine historique.',Ziguinchor:'Au cœur de la Casamance, entre bolongs, nature et culture.',Tambacounda:'Une vaste région de l’est, porte vers le Sénégal oriental.',Kédougou:'Des paysages de collines et le parc national du Niokolo-Koba à proximité.',Matam:'Une région du nord-est bordée par le fleuve Sénégal.',Kaolack:'Un important carrefour commercial et agricole du centre-ouest.',Diourbel:'Un territoire central, connu notamment pour la ville de Touba.',Fatick:'Entre îles du Saloum, mangroves et traditions sérères.',Kaffrine:'Une région du centre connue pour ses activités agricoles.',Kolda:'Une région du sud, au cœur de la Haute-Casamance.',Louga:'Une région du nord-ouest entre zones pastorales et littoral.',Sédhiou:'Une région de Casamance traversée par le fleuve et ses affluents.'};
+const grid=document.querySelector('#regionGrid'),detail=document.querySelector('#regionDetail');
+regions.forEach((name,i)=>{const b=document.createElement('button');b.className='region';b.innerHTML='<small>RÉGION · '+String(i+1).padStart(2,'0')+'</small><strong>'+name+'</strong>';b.addEventListener('click',()=>{document.querySelectorAll('.region').forEach(x=>x.classList.remove('active'));b.classList.add('active');detail.innerHTML='<h3>'+name+'</h3><p>'+(descriptions[name]||'Découvrez les paysages, les villes et les richesses de la région de '+name+'.')+'</p>'});grid.appendChild(b)});
+</script>
+</body></html>
