@@ -1,16 +1,104 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080909"><meta name="description" content="NDIAYE DIGITAL — architecture immersive et expérience de scrolling à Dakar, Sénégal."><title>Architecture immersive — NDIAYE DIGITAL</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080909">
+<meta name="description" content="Visite architecturale 3D immersive — NDIAYE DIGITAL, Dakar Sénégal.">
+<title>Villa 3D immersive — NDIAYE DIGITAL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#080909;--gold:#c9a96e;--cream:#eee9df;--muted:#aaa69e;--line:#ffffff22}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:'DM Sans',sans-serif}a{color:inherit;text-decoration:none}.bar{position:fixed;z-index:10;top:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:22px 6vw;background:linear-gradient(#080909e8,transparent)}.brand{font-size:12px;letter-spacing:.23em;font-weight:700}.brand span{color:var(--gold)}.bar nav{display:flex;gap:26px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#ddd}.bar nav a:hover{color:var(--gold)}.progress{position:fixed;z-index:20;top:0;left:0;height:2px;width:0;background:var(--gold)}.hero{min-height:100svh;display:flex;align-items:center;padding:130px 9vw 90px;background:linear-gradient(90deg,#080909ef 0%,#080909a8 45%,#08090920 100%),url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2200&q=90') center/cover;position:relative}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg),transparent 25%,transparent 75%,#08090966);pointer-events:none}.copy{position:relative;z-index:1;max-width:760px}.eyebrow,.label{color:var(--gold);font-size:10px;letter-spacing:.3em;text-transform:uppercase}.hero h1{font:600 clamp(54px,8vw,110px)/.98 'Playfair Display',serif;letter-spacing:-.04em;margin:24px 0}.hero h1 em{color:var(--gold);font-style:normal}.hero p{max-width:470px;color:#d1cec7;font-size:14px;line-height:1.9}.btn{display:inline-block;margin-top:25px;padding:15px 22px;border:1px solid var(--gold);color:var(--gold);font-size:10px;letter-spacing:.16em;text-transform:uppercase}.btn:hover{background:var(--gold);color:#111}.section{padding:120px 9vw}.intro{display:grid;grid-template-columns:1fr 1fr;gap:9vw;align-items:end}.section h2{font:500 clamp(38px,5vw,68px)/1.08 'Playfair Display',serif;margin:20px 0}.section p{color:var(--muted);font-size:14px;line-height:1.9}.visual{padding:0 5vw 100px}.visual-inner{height:78vh;min-height:490px;position:relative;background:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=90') center/cover;overflow:hidden;transform:translateY(var(--shift,0))}.visual-inner:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#050606c9,transparent 58%)}.visual-caption{position:absolute;z-index:1;left:6%;bottom:8%;max-width:550px}.visual-caption h2{font-size:clamp(32px,4vw,56px)}.split{background:#111413;display:grid;grid-template-columns:.7fr 1.3fr;gap:8vw}.split h2{margin:0}.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}.number{border-top:1px solid var(--line);padding-top:18px}.number strong{font:500 34px 'Playfair Display';color:var(--gold);display:block}.number span{font-size:9px;letter-spacing:.14em;color:#aaa;text-transform:uppercase}.dakar{min-height:75vh;display:flex;align-items:center;background:linear-gradient(90deg,#080909ed,#0809099c 55%,#08090922),url('https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=2000&q=85') center/cover}.dakar h2{font-size:clamp(48px,7vw,86px);max-width:650px}.footer{padding:40px 9vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:#888;font-size:10px;letter-spacing:.12em}.reveal{opacity:0;transform:translateY(32px);transition:.9s}.reveal.visible{opacity:1;transform:none}
-@media(max-width:700px){.bar{padding:18px 6vw}.bar nav{gap:12px;font-size:8px}.hero{padding:120px 7vw 80px;background-position:58% center}.hero h1{font-size:59px}.section{padding:82px 7vw}.intro,.split{grid-template-columns:1fr;gap:25px}.visual{padding:0 0 65px}.visual-inner{height:68vh;min-height:460px;background-position:58% center}.dakar{padding:75px 7vw;background-position:60% center}.numbers{gap:10px}.number strong{font-size:26px}.number span{font-size:8px}.footer{padding:30px 7vw;display:block}.footer span{display:block;margin-top:12px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
-</style></head><body><div class="progress" id="progress"></div>
-<header class="bar"><a class="brand" href="index.html">NDIAYE <span>DIGITAL</span></a><nav><a href="index.html">Dakar 3D</a><a href="#vision">Vision</a><a href="#experience">Expérience</a></nav></header>
-<main><section class="hero"><div class="copy"><div class="eyebrow">Architecture · Design · Sénégal</div><h1>L'espace<br>prend <em>vie.</em></h1><p>Une expérience digitale immersive dédiée à l'architecture contemporaine. Découvrez les volumes, la lumière et les lignes qui dessinent les lieux de demain.</p><a class="btn" href="#experience">Entrer dans l'expérience ↓</a></div></section>
-<section class="section intro reveal" id="vision"><div><div class="label">01 / Notre vision</div><h2>Un site qui se vit,<br>pas seulement qui se regarde.</h2></div><div><p>Le mouvement devient un langage. Chaque défilement révèle une nouvelle perspective, chaque transition accompagne la découverte de l'architecture.</p><p>Une direction artistique sobre et ambitieuse : matières naturelles, lumière généreuse, contrastes profonds et détails dorés.</p></div></section>
-<section class="visual reveal" id="experience"><div class="visual-inner"><div class="visual-caption"><div class="label">02 / L'expérience immersive</div><h2>La beauté des lignes.<br>La force des volumes.</h2><p>Une architecture ouverte sur son environnement, pensée autour de la lumière et de la fluidité des espaces.</p></div></div></section>
-<section class="section split reveal"><div class="label">03 / L'approche</div><div><h2>Le digital au service de l'émotion architecturale.</h2><p>Du premier regard à la dernière section, l'expérience accompagne le visiteur avec des animations fluides, une navigation claire et une mise en scène adaptée au mobile comme à l'ordinateur.</p><div class="numbers"><div class="number"><strong>01</strong><span>Expérience immersive</span></div><div class="number"><strong>3D</strong><span>Univers en profondeur</span></div><div class="number"><strong>360°</strong><span>Vision créative</span></div></div></div></section>
-<section class="section dakar reveal"><div><div class="label">04 / Ancrage local</div><h2>Dakar aujourd'hui.<br>Le Sénégal demain.</h2><p>Une signature visuelle inspirée par l'énergie de Dakar et ouverte sur les projets architecturaux de tout le Sénégal.</p><a class="btn" href="index.html">Explorer Dakar en 3D ↗</a></div></section></main>
-<footer class="footer"><b>NDIAYE DIGITAL</b><span>CRÉATION DIGITALE · DAKAR, SÉNÉGAL · © 2026</span></footer>
-<script>
-const progress=document.getElementById('progress');function tick(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max?scrollY/max*100:0)+'%'}addEventListener('scroll',tick,{passive:true});tick();const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(e=>observer.observe(e));const visual=document.querySelector('.visual-inner');addEventListener('scroll',()=>{if(visual){const r=visual.getBoundingClientRect();visual.style.setProperty('--shift',Math.max(-18,Math.min(18,(innerHeight/2-(r.top+r.height/2))*.025))+'px')}},{passive:true});
-</script></body></html>
+:root{--bg:#080909;--gold:#c9a96e;--cream:#eee9df;--muted:#b8b5ad}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}.progress{position:fixed;z-index:30;top:0;left:0;height:2px;background:var(--gold);width:0}
+header{position:fixed;z-index:20;top:0;left:0;width:100%;padding:22px 6vw;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#080909d9,transparent)}
+.brand{font-size:12px;letter-spacing:.23em;font-weight:700}.brand span{color:var(--gold)}header nav{display:flex;gap:25px;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#ddd}header nav a:hover{color:var(--gold)}
+#stage{position:fixed;inset:0;z-index:0;pointer-events:none}#stage canvas{display:block;width:100%;height:100%}
+.scrim{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#080909bd 0%,#08090935 55%,transparent 100%),linear-gradient(0deg,#080909a8,transparent 30%,#08090955)}
+main{position:relative;z-index:2}.chapter{min-height:100svh;padding:120px 9vw 90px;display:flex;align-items:center;position:relative}.chapter .copy{max-width:580px}.chapter.right{justify-content:flex-end}.chapter.right .copy{max-width:500px}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:.32em;text-transform:uppercase}.chapter h1,.chapter h2{font:500 clamp(46px,7vw,92px)/.98 'Playfair Display',serif;letter-spacing:-.035em;margin:23px 0}.chapter h1 em,.chapter h2 em{font-style:normal;color:var(--gold)}.chapter p{max-width:470px;color:#d1cec7;font-size:14px;line-height:1.9}.btn{display:inline-block;margin-top:25px;padding:15px 22px;border:1px solid var(--gold);color:var(--gold);font-size:10px;letter-spacing:.16em;text-transform:uppercase;pointer-events:auto}.btn:hover{background:var(--gold);color:#111}.hint{position:absolute;bottom:38px;left:9vw;color:#d0c7b6;font-size:9px;letter-spacing:.2em;text-transform:uppercase}.hint:before{content:"↓";font-size:18px;color:var(--gold);margin-right:12px}.chapter-spacer{min-height:100svh}.chapter-card{padding:32px;background:#090a0bd9;border:1px solid #c9a96e55;backdrop-filter:blur(10px)}.chapter-card h2{font-size:clamp(36px,5vw,62px);margin:16px 0}.chapter-card p{font-size:13px}.specs{display:flex;gap:28px;margin-top:30px}.spec strong{display:block;color:var(--gold);font:500 28px 'Playfair Display'}.spec span{font-size:8px;color:#bbb;letter-spacing:.13em;text-transform:uppercase}
+footer{position:relative;z-index:2;min-height:45vh;padding:80px 9vw 35px;background:linear-gradient(0deg,#060707 45%,#060707d9 75%,transparent);display:flex;flex-direction:column;justify-content:end}.footer-row{display:flex;justify-content:space-between;gap:20px;align-items:end;border-top:1px solid #ffffff22;padding-top:25px;color:#aaa;font-size:10px;letter-spacing:.12em}.footer-row b{color:var(--gold)}
+#loading{position:fixed;inset:0;z-index:40;background:#080909;display:grid;place-items:center;transition:opacity .6s}.loading-inner{text-align:center}.loading-inner strong{display:block;font:500 30px 'Playfair Display';letter-spacing:.08em}.loading-inner span{display:block;color:var(--gold);font-size:9px;letter-spacing:.28em;margin-top:12px}.loading-line{width:150px;height:1px;background:#333;margin:25px auto;overflow:hidden}.loading-line i{display:block;height:100%;width:40%;background:var(--gold);animation:load 1.2s infinite}@keyframes load{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+@media(max-width:700px){header{padding:18px 6vw}header nav{gap:13px;font-size:8px}header nav a:nth-child(2){display:none}.chapter{padding:110px 7vw 75px;min-height:95svh;align-items:center}.chapter h1,.chapter h2{font-size:58px}.chapter p{font-size:13px;max-width:340px}.chapter.right{justify-content:flex-start}.chapter.right .copy{max-width:100%}.chapter-spacer{min-height:75svh}.chapter-card{padding:23px;background:#080909d9}.hint{left:7vw;bottom:25px}.specs{gap:18px}.spec strong{font-size:24px}footer{padding:70px 7vw 25px}.footer-row{display:block}.footer-row span{display:block;margin-top:14px}.scrim{background:linear-gradient(90deg,#080909aa,transparent 100%),linear-gradient(0deg,#0809099c,transparent 45%,#08090955)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.loading-line i{animation:none}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div><div id="loading"><div class="loading-inner"><strong>NDIAYE DIGITAL</strong><span>PRÉPARATION DE L'EXPÉRIENCE 3D</span><div class="loading-line"><i></i></div></div></div>
+<header><a class="brand" href="index.html">NDIAYE <span>DIGITAL</span></a><nav><a href="index.html">Dakar 3D</a><a href="#villa">La villa</a><a href="#contact">Fin de visite</a></nav></header>
+<div id="stage" aria-label="Modèle architectural 3D interactif d'une villa contemporaine"></div><div class="scrim"></div>
+<main>
+<section class="chapter" id="top"><div class="copy"><div class="eyebrow">Architecture contemporaine · Dakar, Sénégal</div><h1>L'architecture<br>prend <em>vie.</em></h1><p>Une villa contemporaine imaginée dans un décor tropical. Faites défiler la page : la caméra 3D se déplace autour du bâtiment pour révéler ses volumes, sa terrasse et sa piscine.</p><a class="btn" href="#villa">Commencer la visite ↓</a></div><div class="hint">Faites défiler pour explorer</div></section>
+<section class="chapter right" id="villa"><div class="copy chapter-card"><div class="eyebrow">01 / La façade</div><h2>Des lignes<br><em>pures.</em></h2><p>Une composition minimaliste, des volumes géométriques et de larges ouvertures vitrées. La lumière naturelle devient une matière à part entière.</p><div class="specs"><div class="spec"><strong>01</strong><span>Villa signature</span></div><div class="spec"><strong>3D</strong><span>Visite interactive</span></div></div></div></section>
+<section class="chapter"><div class="copy chapter-card"><div class="eyebrow">02 / La terrasse</div><h2>Vivre dedans.<br><em>Vivre dehors.</em></h2><p>Les espaces de vie s'ouvrent sur une terrasse généreuse. Le jardin prolonge l'architecture et relie la maison à son environnement.</p></div></section>
+<section class="chapter right"><div class="copy chapter-card"><div class="eyebrow">03 / L'eau & la lumière</div><h2>Une parenthèse<br><em>de fraîcheur.</em></h2><p>La piscine dessine un miroir au pied de la maison. Les reflets, les palmiers et les matières minérales composent une atmosphère paisible.</p></div></section>
+<section class="chapter"><div class="copy chapter-card"><div class="eyebrow">04 / Une vision</div><h2>Imaginer<br>les lieux de <em>demain.</em></h2><p>Cette démonstration présente une villa conceptuelle réalisée en 3D dans le navigateur. Elle illustre le potentiel du scrolling immersif pour présenter un projet architectural.</p><a class="btn" href="index.html">Retour à Dakar 3D ↗</a></div></section>
+</main>
+<footer id="contact"><div class="eyebrow">NDIAYE DIGITAL · Création digitale</div><h2 style="font:500 clamp(38px,6vw,70px)/1.05 'Playfair Display';max-width:700px">Le digital donne une nouvelle dimension aux projets.</h2><div class="footer-row"><b>NDIAYE DIGITAL</b><span>DAKAR, SÉNÉGAL · © 2026</span></div></footer>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js';
+const host=document.getElementById('stage');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9caeb4);scene.fog=new THREE.Fog(0x9caeb4,34,90);
+const camera=new THREE.PerspectiveCamera(38,innerWidth/innerHeight,.1,180);camera.position.set(12,8,18);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;host.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xe4efff,0x68705a,2.0));
+const sun=new THREE.DirectionalLight(0xffe0b0,3.2);sun.position.set(-12,22,12);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-25;sun.shadow.camera.right=25;sun.shadow.camera.top=25;sun.shadow.camera.bottom=-25;scene.add(sun);
+const mat=(color,roughness=.75,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+const ivory=mat(0xe9e2d4),white=mat(0xf4f0e8),concrete=mat(0xaaa69c),dark=mat(0x282e31,.35),wood=mat(0x79583b),glass=new THREE.MeshPhysicalMaterial({color:0x91b9c3,metalness:.12,roughness:.12,transparent:true,opacity:.48,transmission:.18}),water=new THREE.MeshPhysicalMaterial({color:0x238fa4,metalness:.2,roughness:.12,transparent:true,opacity:.88});
+function box(parent,w,h,d,x,y,z,material,cast=true,receive=true){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=receive;parent.add(m);return m}
+const ground=box(scene,100,.35,100,0,-.45,0,mat(0x66735d),false,true);
+box(scene,25,.18,21,0,-.18,0,mat(0xb6ad9a),false,true);
+const house=new THREE.Group();scene.add(house);
+// Main architectural masses
+box(house,12,3.6,7,0,1.75,-1,ivory);
+box(house,8,2.5,6,-1.3,4.65,-1.2,white);
+box(house,8.5,.28,6.5,-1.3,6.02,-1.2,dark);
+box(house,12.5,.35,7.5,0,3.65,-1,concrete);
+// Ground floor glass facade
+box(house,7.8,2.85,.12,-1.7,1.72,2.53,glass,false,false);
+box(house,.12,2.9,.18,-5.55,1.72,2.55,dark,false,false);box(house,.12,2.9,.18,2.15,1.72,2.55,dark,false,false);
+for(let x=-4.3;x<2;x+=2.1)box(house,.07,2.8,.2,x,1.72,2.57,dark,false,false);
+box(house,4.4,2.1,.1,-1.1,4.75,1.83,glass,false,false);
+for(let x=-3.25;x<1.2;x+=2.2)box(house,.08,2.3,.16,x,4.7,1.85,dark,false,false);
+// side walls, entry and timber screen
+box(house,.2,2.9,5,-5.9,1.7,-.7,white);box(house,3.4,2.7,.22,4.15,1.65,-1.2,white);
+box(house,1.2,2.5,.12,4.1,1.55,.1,wood);
+for(let z=-.8;z<1.0;z+=.22)box(house,.07,2.35,.12,4.1,1.55,z,wood,false,false);
+// terrace deck and steps
+box(scene,14,.22,6,0,-.08,5.7,wood,false,true);
+for(let i=0;i<4;i++)box(scene,7,.18,.55,0,-.1-i*.16,9.0+i*.5,concrete,false,true);
+// Pool basin and water
+box(scene,8,.45,4,-1,-.18,11.5,dark,false,true);box(scene,7.65,.08,3.65,-1,.08,11.5,water,false,false);
+// pool coping
+box(scene,8.35,.18,.18,-1,.05,9.5,ivory,false,false);box(scene,8.35,.18,.18,-1,.05,13.5,ivory,false,false);box(scene,.18,.18,4,-5.1,.05,11.5,ivory,false,false);box(scene,.18,.18,4,3.1,.05,11.5,ivory,false,false);
+// pergola
+for(const x of [-5,4.7])box(scene,.18,3.1,.18,x,1.55,5.2,wood);
+for(let z=3.7;z<7.4;z+=.7)box(scene,10,.16,.18,0,3.05,z,wood);
+// path stepping stones
+for(let i=0;i<6;i++)box(scene,1.3,.12,.8,7.5,.02,7.5+i*1.35,concrete,false,true);
+// plants and stylized palm trees
+const green=mat(0x315844),leaf=mat(0x537b52),trunk=mat(0x76583b);
+function palm(x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);const stem=new THREE.Mesh(new THREE.CylinderGeometry(.16*s,.24*s,4*s,8),trunk);stem.position.y=2*s;stem.castShadow=true;g.add(stem);for(let i=0;i<9;i++){const a=i*Math.PI*2/9;const l=new THREE.Mesh(new THREE.ConeGeometry(.28*s,3.1*s,5),leaf);l.position.set(Math.cos(a)*1.05*s,4.05*s+Math.sin(i*3)*.12,Math.sin(a)*1.05*s);l.rotation.z=-Math.cos(a)*.95;l.rotation.x=Math.sin(a)*.95;l.rotation.y=-a;l.castShadow=true;g.add(l)}const crown=new THREE.Mesh(new THREE.SphereGeometry(.42*s,8,6),green);crown.position.y=4*s;g.add(crown);return g}
+palm(-9,2,1.15);palm(9,1,1.25);palm(-8,13,.85);palm(9,14,.95);palm(-10,-6,.8);
+function shrub(x,z,s=1){const m=new THREE.Mesh(new THREE.SphereGeometry(s,9,7),green);m.position.set(x,s*.65,z);m.scale.set(1,.75,1);m.castShadow=true;scene.add(m)}for(let i=0;i<12;i++){shrub(-10+i*1.8,-5-(i%3)*.8,.55+(i%2)*.25);shrub(-10+i*1.8,15+(i%2),.45)}
+// Warm exterior lights
+const lampMat=new THREE.MeshStandardMaterial({color:0xffd28b,emissive:0xffa83b,emissiveIntensity:1.8});
+for(const x of [-4.7,1.8]){const l=new THREE.Mesh(new THREE.SphereGeometry(.12,10,8),lampMat);l.position.set(x,2.8,2.9);scene.add(l)}
+// Small path + site perimeter
+box(scene,25,.1,.15,0,-.1,-9,concrete,false,false);
+const target=new THREE.Vector3(0,2,2);
+const keyframes=[
+ {p:[12,8,18],t:[0,2,2]},
+ {p:[8,5.8,12],t:[0,2.3,2]},
+ {p:[15,7,4],t:[0,2.4,0]},
+ {p:[1,17,13],t:[0,0,2]},
+ {p:[-8,5.5,9],t:[0,2,1]},
+ {p:[-10,7,16],t:[0,2,1]}
+];
+function smooth(a){return a*a*(3-2*a)}
+function animateCamera(progress){const scaled=Math.max(0,Math.min(.9999,progress))* (keyframes.length-1);const i=Math.floor(scaled),f=smooth(scaled-i),a=keyframes[i],b=keyframes[i+1];camera.position.set(...a.p.map((v,k)=>v+(b.p[k]-v)*f));target.set(...a.t.map((v,k)=>v+(b.t[k]-v)*f));camera.lookAt(target);house.rotation.y=Math.sin(progress*Math.PI*2)*.018;water.material.opacity=.78+Math.sin(performance.now()*.0015)*.08}
+let scrollProgress=0;function readScroll(){const max=document.documentElement.scrollHeight-innerHeight;scrollProgress=max>0?scrollY/max:0;document.getElementById('progress').style.width=(scrollProgress*100)+'%'}addEventListener('scroll',readScroll,{passive:true});readScroll();
+let raf;function render(){raf=requestAnimationFrame(render);animateCamera(scrollProgress);renderer.render(scene,camera)}render();
+function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight)}addEventListener('resize',resize);
+document.getElementById('loading').style.opacity='0';setTimeout(()=>document.getElementById('loading').remove(),700);
+</script>
+</body></html>
